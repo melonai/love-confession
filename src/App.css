@@ -1,0 +1,59 @@
+/* App组件的主要样式 */
+
+.App {
+  text-align: center; /* 内容居中对齐 */
+  max-width: 1200px; /* 最大宽度限制 */
+  margin: 0 auto; /* 水平居中 */
+  padding: 20px; /* 内边距 */
+}
+
+.App-header {
+  background-color: #282c34; /* 深色背景 */
+  padding: 20px; /* 内边距 */
+  color: white; /* 白色文字 */
+  border-radius: 8px; /* 圆角 */
+  margin-bottom: 30px; /* 底部外边距 */
+}
+
+.App-header h1 {
+  margin: 0; /* 移除默认外边距 */
+  font-size: 2rem; /* 字体大小 */
+}
+
+main {
+  display: flex; /* 弹性布局 */
+  flex-direction: column; /* 垂直排列 */
+  gap: 30px; /* 元素间距 */
+}
+
+.content {
+  background-color: #f5f5f5; /* 浅灰色背景 */
+  padding: 20px; /* 内边距 */
+  border-radius: 8px; /* 圆角 */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 轻微阴影 */
+}
+
+.content p {
+  font-size: 1.1rem; /* 字体大小 */
+  color: #333; /* 深灰色文字 */
+  margin: 0; /* 移除默认外边距 */
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .App {
+    padding: 10px; /* 减小内边距 */
+  }
+  
+  .App-header {
+    padding: 15px; /* 减小内边距 */
+  }
+  
+  .App-header h1 {
+    font-size: 1.5rem; /* 减小字体 */
+  }
+  
+  main {
+    gap: 20px; /* 减小间距 */
+  }
+}

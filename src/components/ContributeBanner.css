@@ -1,0 +1,326 @@
+/* 投稿横幅组件样式文件 */
+/* 这个文件包含了横幅组件的所有样式，包括布局、颜色、动画等 */
+
+/* 主容器样式 - 整个横幅的外层容器 */
+.contribute-banner {
+  position: relative; /* 相对定位，用于放置绝对定位的子元素 */
+  width: 100%; /* 宽度占满父容器 */
+  max-width: 800px; /* 最大宽度限制，防止在大屏幕上过宽 */
+  height: 200px; /* 固定高度 */
+  margin: 20px auto; /* 上下边距20px，左右自动居中 */
+  background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%); /* 黄色渐变背景 */
+  border-radius: 15px; /* 圆角边框 */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* 阴影效果，增加立体感 */
+  overflow: hidden; /* 隐藏超出容器的内容 */
+  cursor: pointer; /* 鼠标悬停时显示手型光标 */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* 平滑过渡动画 */
+}
+
+/* 鼠标悬停效果 - 让横幅更有交互感 */
+.contribute-banner:hover {
+  transform: translateY(-5px); /* 向上移动5px */
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2); /* 增强阴影效果 */
+}
+
+/* 装饰星星样式 - 让背景更生动 */
+.star {
+  position: absolute; /* 绝对定位，可以精确控制位置 */
+  color: rgba(255, 255, 255, 0.6); /* 半透明白色 */
+  font-size: 20px; /* 星星大小 */
+  animation: twinkle 2s infinite alternate; /* 闪烁动画 */
+}
+
+/* 不同位置的星星 */
+.star-1 {
+  top: 20px;
+  left: 50px;
+  animation-delay: 0s; /* 无延迟 */
+}
+
+.star-2 {
+  top: 60px;
+  left: 150px;
+  animation-delay: 0.5s; /* 延迟0.5秒开始动画 */
+}
+
+.star-3 {
+  top: 30px;
+  right: 200px;
+  animation-delay: 1s; /* 延迟1秒开始动画 */
+}
+
+.star-4 {
+  bottom: 40px;
+  left: 80px;
+  animation-delay: 1.5s; /* 延迟1.5秒开始动画 */
+}
+
+/* 星星闪烁动画 */
+@keyframes twinkle {
+  0% {
+    opacity: 0.3; /* 开始时较暗 */
+    transform: scale(1); /* 正常大小 */
+  }
+  100% {
+    opacity: 1; /* 结束时较亮 */
+    transform: scale(1.2); /* 稍微放大 */
+  }
+}
+
+/* 网站标签样式 - 右上角紫色标签 */
+.website-label {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); /* 紫色渐变 */
+  color: white;
+  padding: 8px 20px 8px 15px; /* 内边距：上下8px，右20px，左15px */
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border-bottom-left-radius: 10px; /* 左下角圆角 */
+  box-shadow: 0 3px 10px rgba(155, 89, 182, 0.3); /* 紫色阴影 */
+  transition: all 0.3s ease;
+  z-index: 10; /* 确保在其他元素之上 */
+}
+
+/* 标签箭头装饰 */
+.label-arrow {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid #8e44ad; /* 三角形箭头 */
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+}
+
+/* 标签悬停效果 */
+.website-label:hover {
+  background: linear-gradient(135deg, #a569bd 0%, #9b59b6 100%);
+  transform: scale(1.05); /* 稍微放大 */
+}
+
+/* 横幅内容区域 */
+.banner-content {
+  display: flex; /* 弹性布局 */
+  align-items: center; /* 垂直居中对齐 */
+  justify-content: space-between; /* 两端对齐 */
+  height: 100%; /* 占满父容器高度 */
+  padding: 0 30px; /* 左右内边距 */
+  position: relative;
+}
+
+/* 左侧装饰图形 */
+.left-decoration {
+  width: 80px;
+  height: 80px;
+  position: relative;
+}
+
+.decoration-shape {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #2c3e50 0%, #34495e 100%); /* 深灰色渐变 */
+  border-radius: 50% 10% 50% 10%; /* 不规则圆形 */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  animation: rotate 10s linear infinite; /* 旋转动画 */
+}
+
+/* 装饰图形旋转动画 */
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 标题区域 */
+.title-section {
+  flex: 1; /* 占据剩余空间 */
+  text-align: center; /* 文字居中 */
+  margin: 0 20px; /* 左右边距 */
+}
+
+/* 主标题样式 */
+.main-title {
+  font-size: 48px; /* 大字体 */
+  font-weight: 900; /* 超粗字体 */
+  color: #2c3e50; /* 深灰色 */
+  margin: 0 0 15px 0; /* 下边距15px */
+  text-shadow: 3px 3px 0px #ffffff, /* 白色描边效果 */
+               -1px -1px 0px #ffffff,
+               1px -1px 0px #ffffff,
+               -1px 1px 0px #ffffff,
+               1px 1px 0px #ffffff;
+  letter-spacing: 2px; /* 字母间距 */
+  transform: perspective(500px) rotateX(15deg); /* 3D透视效果 */
+}
+
+/* 发布按钮样式 */
+.publish-button {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); /* 蓝色渐变 */
+  color: white;
+  border: none; /* 无边框 */
+  padding: 12px 30px; /* 内边距 */
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 25px; /* 圆角按钮 */
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3); /* 蓝色阴影 */
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden; /* 隐藏溢出内容，用于动画效果 */
+}
+
+/* 按钮悬停效果 */
+.publish-button:hover {
+  background: linear-gradient(135deg, #5dade2 0%, #3498db 100%);
+  transform: translateY(-2px); /* 向上移动 */
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4); /* 增强阴影 */
+}
+
+/* 按钮点击效果 */
+.publish-button:active {
+  transform: translateY(0); /* 恢复位置 */
+  box-shadow: 0 2px 10px rgba(52, 152, 219, 0.3); /* 减弱阴影 */
+}
+
+/* 按钮文字样式 */
+.publish-button span {
+  position: relative;
+  z-index: 1;
+}
+
+/* VIP徽章容器 */
+.vip-badge {
+  width: 80px;
+  height: 100px;
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); /* 深灰色渐变 */
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column; /* 垂直排列 */
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* VIP徽章发光效果 */
+.vip-badge::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+  animation: shine 3s infinite; /* 发光动画 */
+}
+
+/* 发光动画 */
+@keyframes shine {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 皇冠图标 */
+.crown-icon {
+  font-size: 24px;
+  color: #f1c40f; /* 金黄色 */
+  margin-bottom: 5px;
+  text-shadow: 0 0 10px rgba(241, 196, 15, 0.5); /* 发光效果 */
+}
+
+/* VIP文字 */
+.vip-text {
+  color: #f1c40f; /* 金黄色 */
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(241, 196, 15, 0.5); /* 发光效果 */
+}
+
+/* 响应式设计 - 适配不同屏幕尺寸 */
+
+/* 平板设备 */
+@media (max-width: 768px) {
+  .contribute-banner {
+    height: 150px; /* 减小高度 */
+    margin: 15px; /* 减小边距 */
+  }
+  
+  .main-title {
+    font-size: 36px; /* 减小字体 */
+  }
+  
+  .banner-content {
+    padding: 0 20px; /* 减小内边距 */
+  }
+  
+  .left-decoration,
+  .vip-badge {
+    width: 60px; /* 减小宽度 */
+    height: 60px; /* 减小高度 */
+  }
+  
+  .vip-badge {
+    height: 80px; /* VIP徽章保持一定高度 */
+  }
+}
+
+/* 手机设备 */
+@media (max-width: 480px) {
+  .contribute-banner {
+    height: 120px; /* 进一步减小高度 */
+    margin: 10px; /* 进一步减小边距 */
+  }
+  
+  .main-title {
+    font-size: 24px; /* 进一步减小字体 */
+    margin-bottom: 10px;
+  }
+  
+  .publish-button {
+    padding: 8px 20px; /* 减小按钮内边距 */
+    font-size: 14px; /* 减小按钮字体 */
+  }
+  
+  .website-label {
+    font-size: 12px; /* 减小标签字体 */
+    padding: 6px 15px 6px 10px; /* 减小标签内边距 */
+  }
+  
+  .left-decoration,
+  .vip-badge {
+    width: 50px; /* 进一步减小宽度 */
+    height: 50px; /* 进一步减小高度 */
+  }
+  
+  .vip-badge {
+    height: 70px; /* VIP徽章保持适当高度 */
+  }
+  
+  .crown-icon {
+    font-size: 18px; /* 减小皇冠图标 */
+  }
+  
+  .vip-text {
+    font-size: 12px; /* 减小VIP文字 */
+  }
+  
+  /* 隐藏部分装饰星星以简化布局 */
+  .star-3,
+  .star-4 {
+    display: none;
+  }
+}

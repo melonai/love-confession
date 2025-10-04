@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>紧凑横幅 - 我要投稿</title>
+    <style>
+        /* 
+         * 紧凑横幅组件样式 - 固定尺寸855x315像素
+         * 这是一个完整的投稿横幅，包含所有视觉效果和动画
+         * 可以直接复制到任何网站中使用
+         */
+        .compact-banner {
+            /* 设置固定尺寸，确保组件大小符合要求 */
+            width: 855px;
+            height: 315px;
+            
+            /* 蓝色渐变背景，从浅蓝到深蓝，营造现代科技感 */
+            background: linear-gradient(135deg, #4A90E2 0%, #2E5BBA 50%, #1E3A8A 100%);
+            
+            /* 圆角边框，让横幅看起来更现代和友好 */
+            border-radius: 20px;
+            
+            /* 使用flex布局，让内容水平排列 */
+            display: flex;
+            align-items: center; /* 垂直居中对齐 */
+            justify-content: space-between; /* 左右两端对齐，中间自动分配空间 */
+            
+            /* 内边距，给内容留出呼吸空间 */
+            padding: 20px 30px;
+            
+            /* 相对定位，为绝对定位的子元素提供参考 */
+            position: relative;
+            
+            /* 阴影效果，增加立体感和层次 */
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            
+            /* 溢出隐藏，确保装饰元素不会超出边界 */
+            overflow: hidden;
+            
+            /* 字体设置 */
+            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+        }
+
+        /* 左侧装饰区域 - 包含红色丝带和VIP卡片 */
+        .left-decoration {
+            /* 相对定位，为红色丝带提供定位参考 */
+            position: relative;
+            /* 设置宽度和高度 */
+            width: 120px;
+            height: 100%;
+        }
+
+        /* 红色丝带装饰 - 营造节日庆典的感觉 */
+        .red-ribbon {
+            /* 绝对定位，可以精确控制位置 */
+            position: absolute;
+            left: -20px; /* 向左偏移，营造丝带从外部飘入的效果 */
+            top: 50%;
+            transform: translateY(-50%); /* 垂直居中 */
+            
+            /* 丝带的尺寸 */
+            width: 100px;
+            height: 150px;
+            
+            /* 红色渐变背景，从亮红到深红 */
+            background: linear-gradient(45deg, #FF4757 0%, #FF3742 50%, #FF1744 100%);
+            
+            /* 丝带的形状 - 使用clip-path创建不规则的丝带形状 */
+            clip-path: polygon(0% 0%, 85% 0%, 100% 50%, 85% 100%, 0% 100%, 15% 50%);
+            
+            /* 阴影效果，让丝带有立体感 */
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+            
+            /* flex布局，让VIP卡片在丝带中居中 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* VIP卡片 - 金色的会员标识 */
+        .vip-card {
+            /* 卡片背景 - 金黄色渐变，象征尊贵 */
+            background: linear-gradient(45deg, #FFD700 0%, #FFA500 100%);
+            
+            /* 卡片尺寸 */
+            width: 50px;
+            height: 30px;
+            
+            /* 圆角，让卡片更精致 */
+            border-radius: 8px;
+            
+            /* flex布局，让文字在卡片中居中 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            /* 阴影效果，增加立体感 */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            
+            /* 稍微旋转，增加动感和活力 */
+            transform: rotate(-5deg);
+        }
+
+        /* VIP文字样式 */
+        .vip-text {
+            color: #8B4513; /* 棕色文字，在金色背景上清晰可见 */
+            font-weight: bold; /* 粗体，突出重要性 */
+            font-size: 12px; /* 字体大小 */
+            letter-spacing: 1px; /* 字母间距，让文字更有设计感 */
+        }
+
+        /* 中间内容区域 - 主要的文字信息 */
+        .content-area {
+            /* flex布局，垂直排列文字 */
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* 水平居中 */
+            justify-content: center; /* 垂直居中 */
+            
+            /* 占据剩余空间，让内容在中间自然展开 */
+            flex: 1;
+            
+            /* 文字居中对齐 */
+            text-align: center;
+        }
+
+        /* 主标题样式 - "我要投稿" */
+        .main-title {
+            /* 白色文字，在蓝色背景上更醒目 */
+            color: white;
+            
+            /* 大字体，突出重要性 */
+            font-size: 36px;
+            font-weight: bold;
+            
+            /* 去除默认边距，精确控制间距 */
+            margin: 0 0 10px 0;
+            
+            /* 文字阴影，增加立体感和可读性 */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            
+            /* 字母间距，让文字更有设计感 */
+            letter-spacing: 2px;
+        }
+
+        /* 副标题样式 - "截我立刻发布" */
+        .subtitle {
+            /* 稍微透明的白色，创造层次感 */
+            color: rgba(255, 255, 255, 0.9);
+            
+            /* 中等字体大小 */
+            font-size: 18px;
+            font-weight: 500;
+            
+            /* 去除默认边距 */
+            margin: 0;
+            
+            /* 文字阴影，增加可读性 */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            
+            /* 字母间距 */
+            letter-spacing: 1px;
+        }
+
+        /* 右侧操作区域 - 包含GO按钮和装饰金币 */
+        .right-action {
+            /* 相对定位，为装饰元素提供参考 */
+            position: relative;
+            
+            /* flex布局，垂直排列 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            
+            /* 设置宽度 */
+            width: 120px;
+        }
+
+        /* 装饰金币样式 - 增加趣味性和吸引力 */
+        .coin {
+            /* 绝对定位，可以自由摆放在任意位置 */
+            position: absolute;
+            
+            /* 圆形金币 */
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            
+            /* 金色渐变背景，模拟真实金币 */
+            background: linear-gradient(45deg, #FFD700 0%, #FFA500 100%);
+            
+            /* 阴影效果，让金币有立体感 */
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+            
+            /* 动画效果 - 让金币轻微浮动，增加动感 */
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* 第一个金币的位置 */
+        .coin-1 {
+            top: 20px;
+            right: 10px;
+            /* 延迟动画，让两个金币不同步，更自然 */
+            animation-delay: 0s;
+        }
+
+        /* 第二个金币的位置 */
+        .coin-2 {
+            bottom: 20px;
+            left: 10px;
+            /* 延迟动画，创造错落有致的效果 */
+            animation-delay: 1.5s;
+        }
+
+        /* 金币浮动动画 - 让金币上下浮动并旋转 */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(180deg);
+            }
+        }
+
+        /* GO按钮样式 - 主要的行动按钮 */
+        .go-button {
+            /* 橙色渐变背景，醒目且有活力 */
+            background: linear-gradient(45deg, #FF8C00 0%, #FF6347 100%);
+            
+            /* 白色文字，在橙色背景上清晰可见 */
+            color: white;
+            
+            /* 去除默认边框 */
+            border: none;
+            
+            /* 圆形按钮，现代化设计 */
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            
+            /* 字体样式 */
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            
+            /* 鼠标指针，表示可点击 */
+            cursor: pointer;
+            
+            /* 阴影效果，增加立体感 */
+            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
+            
+            /* 过渡动画，让悬停效果更平滑 */
+            transition: all 0.3s ease;
+            
+            /* 文字阴影，增加可读性 */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* GO按钮悬停效果 - 鼠标悬停时的变化 */
+        .go-button:hover {
+            /* 悬停时稍微放大，给用户反馈 */
+            transform: scale(1.1);
+            
+            /* 增强阴影效果，更突出 */
+            box-shadow: 0 6px 20px rgba(255, 140, 0, 0.6);
+            
+            /* 稍微调整背景色，更鲜艳 */
+            background: linear-gradient(45deg, #FF7F00 0%, #FF4500 100%);
+        }
+
+        /* GO按钮按下效果 - 点击时的反馈 */
+        .go-button:active {
+            /* 按下时稍微缩小，模拟真实按钮 */
+            transform: scale(0.95);
+            
+            /* 减少阴影，模拟按下效果 */
+            box-shadow: 0 2px 10px rgba(255, 140, 0, 0.4);
+        }
+
+        /* 响应式设计 - 当屏幕较小时的适配 */
+        @media (max-width: 900px) {
+            .compact-banner {
+                /* 在小屏幕上稍微缩小，保持比例 */
+                transform: scale(0.9);
+                transform-origin: center;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .compact-banner {
+                /* 进一步缩小 */
+                transform: scale(0.8);
+            }
+            
+            .main-title {
+                font-size: 28px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 
+        紧凑横幅组件 - 完整的HTML版本
+        
+        使用说明：
+        1. 这是一个固定尺寸（855x315像素）的横幅组件
+        2. 包含蓝色渐变背景、红色丝带、VIP卡片、主要文字和GO按钮
+        3. 具有动画效果：金币浮动、按钮悬停效果
+        4. 响应式设计，在小屏幕上会自动缩放
+        5. 可以直接复制到任何网站中使用
+        
+        自定义方法：
+        - 修改文字：更改"我要投稿"和"截我立刻发布"的内容
+        - 修改颜色：调整CSS中的颜色值
+        - 修改尺寸：调整.compact-banner的width和height
+        - 修改按钮功能：更改onclick事件中的代码
+    -->
+    
+    <div class="compact-banner">
+        <!-- 左侧装饰区域 - 包含红色丝带和VIP卡片 -->
+        <div class="left-decoration">
+            <!-- 红色丝带装饰 -->
+            <div class="red-ribbon">
+                <!-- VIP卡片 -->
+                <div class="vip-card">
+                    <span class="vip-text">VIP</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 中间内容区域 - 主要文字信息 -->
+        <div class="content-area">
+            <!-- 主标题 -->
+            <h2 class="main-title">我要投稿</h2>
+            <!-- 副标题 -->
+            <p class="subtitle">截我立刻发布</p>
+        </div>
+
+        <!-- 右侧操作区域 - GO按钮和装饰元素 -->
+        <div class="right-action">
+            <!-- 装饰金币 -->
+            <div class="coin coin-1"></div>
+            <div class="coin coin-2"></div>
+            
+            <!-- GO按钮 -->
+            <button class="go-button" onclick="handleGoClick()">
+                GO
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 处理GO按钮点击事件
+         * 这个函数会在用户点击GO按钮时执行
+         * 你可以根据需要修改这里的代码
+         */
+        function handleGoClick() {
+            // 在浏览器控制台显示消息（按F12可以看到）
+            console.log('GO按钮被点击了！');
+            
+            // 弹出提示框
+            alert('欢迎投稿！');
+            
+            // 如果你想跳转到其他页面，可以使用下面的代码：
+            // window.location.href = '/submit'; // 跳转到投稿页面
+            // window.open('https://example.com', '_blank'); // 在新窗口打开链接
+        }
+    </script>
+</body>
+</html>

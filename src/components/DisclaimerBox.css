@@ -1,0 +1,96 @@
+/* 重要声明框样式 - 基于用户提供的HTML内联样式转换而来 */
+
+/* 外层边框样式 */
+.disclaimer-outer {
+  border: 8px dashed #ccc; /* 8像素虚线边框 */
+  background: #ffffff; /* 白色背景 */
+  padding: 10px; /* 内边距10像素 */
+  border-radius: 5px; /* 圆角5像素 */
+  line-height: 1.5em; /* 行高1.5倍 */
+  color: #595959; /* 文字颜色为灰色 */
+  margin: 20px 0; /* 上下外边距20像素 */
+}
+
+/* 标题样式 */
+.disclaimer-legend {
+  color: #ffffff; /* 白色文字 */
+  width: 30%; /* 宽度30% */
+  text-align: center; /* 文字居中 */
+  background-color: #e8b235; /* 黄色背景 */
+  border-radius: 5px; /* 圆角5像素 */
+  padding: 5px 10px; /* 内边距 */
+  font-weight: bold; /* 粗体字 */
+}
+
+/* 内层边框样式 */
+.disclaimer-inner {
+  border: 1px dashed #e8b235; /* 1像素黄色虚线边框 */
+  padding: 10px; /* 内边距10像素 */
+  border-radius: 5px; /* 圆角5像素 */
+  line-height: 2em; /* 行高2倍 */
+  font-size: 12px; /* 字体大小12像素 */
+  color: #bdbdbd; /* 浅灰色文字 */
+  text-align: center; /* 文字居中 */
+  background: transparent; /* 透明背景 */
+}
+
+/* 声明文本样式 */
+.disclaimer-text {
+  font-size: 12px; /* 字体大小12像素 */
+  text-align: center; /* 文字居中 */
+  color: #000000; /* 黑色文字 */
+  margin: 10px 0; /* 上下外边距 */
+}
+
+/* 分割线样式 */
+.disclaimer-divider {
+  border: none; /* 移除默认边框 */
+  border-top: 1px solid #e8b235; /* 顶部1像素黄色实线 */
+  margin: 15px 0; /* 上下外边距15像素 */
+}
+
+/* 不同颜色的文字样式 */
+.text-red {
+  color: #ff0000; /* 红色文字 */
+}
+
+.text-cyan {
+  color: #33cccc; /* 青色文字 */
+}
+
+.text-blue {
+  color: #3366ff; /* 蓝色文字 */
+}
+
+.text-orange {
+  color: #ff9900; /* 橙色文字 */
+}
+
+.text-lightblue {
+  color: #00ccff; /* 浅蓝色文字 */
+}
+
+.text-purple {
+  color: #cc99ff; /* 紫色文字 */
+}
+
+/* 响应式设计 - 在小屏幕上调整样式 */
+@media (max-width: 768px) {
+  .disclaimer-outer {
+    border-width: 4px; /* 减小边框宽度 */
+    padding: 8px; /* 减小内边距 */
+  }
+  
+  .disclaimer-legend {
+    width: 50%; /* 增加标题宽度 */
+    font-size: 14px; /* 调整字体大小 */
+  }
+  
+  .disclaimer-inner {
+    padding: 8px; /* 减小内边距 */
+  }
+  
+  .disclaimer-text {
+    font-size: 11px; /* 稍微减小字体 */
+  }
+}
